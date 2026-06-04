@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison de Haute Couture - La Paz & Paris</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+
+    <div id="mayordomo-container" class="mayordomo-premium">
+        <div class="bocadillo-mayordomo" id="bocadillo-maitre">Conectando con el Atelier en la nube... ☁️</div>
+        <div class="mayordomo-humanoide">
+            <div class="neon-glow-maitre"></div>
+            <div class="sombrero-bombin-luxury"></div>
+            <div class="cabello-sastre"></div>
+            <div class="oreja izq"></div>
+            <div class="oreja der"></div>
+            
+            <div class="rostro-sastre">
+                <div class="pomulo izq"></div>
+                <div class="pomulo der"></div>
+                <div class="cejas"></div>
+                <div class="ojos-sastre">
+                    <div class="ojo izq"><div class="iris"></div></div>
+                    <div class="ojo der"><div class="monoculo-cadena"></div></div>
+                </div>
+                <div class="nariz-sastre"></div>
+                <div class="barba-candado"><div class="bigote"></div></div>
+            </div>
+            
+            <div class="cuello-camisa"><div class="corbata-sastre"></div></div>
+            <div class="traje-sastre">
+                <div class="solapa izq"></div>
+                <div class="solapa der"></div>
+                <div class="panuelo-seda"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="marco-bolsillo">
+        <div class="costura-superior-aguayo"></div>
+        
+        <header class="header-bolivia">
+            <img src="logo.jpeg" alt="Maison Andina Logo" class="logo-boutique-paceña" id="img-logo-maison">
+            <h1 class="texto-gotico-andino">Maison La Paz</h1>
+            <p class="slogan-paceño">Alta Sastrería & Alta Costura del Altiplano para el Mundo</p>
+            
+            <div id="barra-admin-status" class="status-admin-panel" style="display: none;">
+                <span><i class="ri-admin-line"></i> Modo Atelier Activo (Dueño)</span>
+                <button onclick="salirModoAdmin()" class="btn-salir-admin">Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <div class="main-container-paris">
+            
+            <main class="catalogo-prendas">
+                <h2 class="titulo-paris-seccion">✨ Collection Privée - Diseños Exclusivos</h2>
+                
+                <div class="grid-prendas-paris" id="contenedor-catalogo-dinamico">
+                    <div class="cargando-datos">Cargando colección exclusiva...</div>
+                </div>
+
+                <section class="garantia-paris">
+                    <div class="sello-bloque"><i class="ri-vip-diamond-line"></i> Fusión textil de finísima Alpaca Boliviana y cortes de diseño francés</div>
+                    <div class="sello-bloque"><i class="ri-map-pin-user-line"></i> Confeccionado milimétricamente en nuestros talleres de La Paz, Bolivia</div>
+                    <div class="sello-gracias">Hecho a Mano • Elegancia Ancestral</div>
+                    
+                    <div class="acceso-dueno-link">
+                        <button onclick="solicitarAccesoAdmin()" class="btn-link-secreto"><i class="ri-key-2-line"></i> Acceso Sastre Principal</button>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="sidebar-atelier-paris">
+                <h3 class="titulo-atelier-orden">🛍️ Su Orden de Costura</h3>
+                
+                <ul id="lista" class="lista-prendas-paris"></ul>
+                
+                <div class="contenedor-total-paris">
+                    <span class="txt-total">Monto Total a Cobrar:</span>
+                    <span id="monto-total" class="num-total">0 Bs.</span>
+                </div>
+                
+                <div class="input-paris-box">
+                    <label class="label-paris-elite"><i class="ri-user-star-line"></i> Nombre del Cliente:</label>
+                    <input type="text" id="nombre-cliente" placeholder="Ej: Sr. Alejandro Mendoza">
+                </div>
+                <div class="input-paris-box">
+                    <label class="label-paris-elite"><i class="ri-map-pin-5-line"></i> Dirección de Entrega:</label>
+                    <input type="text" id="direccion-envio" placeholder="Ej: Av. Arce, Edificio Multicentro">
+                </div>
+                <div class="input-paris-box">
+                    <label class="label-paris-elite"><i class="ri-ruler-2-line"></i> Detalles de Medidas:</label>
+                    <textarea id="nota" placeholder="Ej: Talla M, forro color vicuña..."></textarea>
+                </div>
+
+                <div id="seccion-qr-pago" class="qr-paris-luxury">
+                    <h4>💳 Reserva de Confección Exclusiva</h4>
+                    <img src="qr-pago.jpg" alt="QR Pago" class="qr-paris-img" id="img-src-qr">
+                    <p class="aviso-qr-paris">Realice su transferencia QR de anticipo para asegurar su espacio.</p>
+                </div>
+
+                <button class="btn-paris-enviar" onclick="enviarPedido()"><i class="ri-whatsapp-fill"></i> Enviar Pedido al Sastre</button>
+            </aside>
+        </div>
+    </div>
+
+    <div id="modal-editor-admin" class="modal-overlay-paris" style="display: none;">
+        <div class="modal-content-paris">
+            <h3><i class="ri-settings-5-line"></i> Modificar Pieza Exclusiva</h3>
+            <input type="hidden" id="edit-prenda-id">
+            
+            <div class="input-paris-box">
+                <label class="label-paris-elite">Nombre de la Prenda:</label>
+                <input type="text" id="edit-prenda-nombre">
+            </div>
+            
+            <div class="input-paris-box">
+                <label class="label-paris-elite">Precio de Venta (Bs.):</label>
+                <input type="number" id="edit-prenda-precio">
+            </div>
+
+            <div class="input-paris-box">
+                <label class="label-paris-elite">Inventario / Stock Disponible:</label>
+                <input type="number" id="edit-prenda-stock">
+            </div>
+
+            <div class="input-paris-box">
+                <label class="label-paris-elite">Nueva Imagen (Subir desde Galería):</label>
+                <div class="contenedor-subida-galeria">
+                    <input type="file" id="edit-prenda-file" accept="image/*" onchange="procesarVistaPreviaImagen(this)">
+                    <p class="instruccion-file"><i class="ri-image-add-line"></i> Toque para abrir su galería de fotos</p>
+                </div>
+                <div class="wrapper-preview-img">
+                    <img id="preview-modal-img" src="" alt="Vista previa" style="display:none;">
+                </div>
+            </div>
+            
+            <div class="input-paris-box">
+                <label class="label-paris-elite">Descripción y Detalles del Atelier:</label>
+                <textarea id="edit-prenda-desc" rows="3"></textarea>
+            </div>
+            
+            <div class="modal-botones-paris">
+                <button onclick="cerrarEditorPrenda()" class="btn-modal-cancelar">Cancelar</button>
+                <button onclick="guardarCambiosPrenda()" class="btn-modal-guardar" id="btn-guardar-cloud">Aplicar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
